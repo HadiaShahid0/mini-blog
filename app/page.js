@@ -1,69 +1,85 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div>
+      {/* Navbar */}
+      <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div className="container">
+          <Link className="navbar-brand fw-bold" href="/">
+            Mini Blog
+          </Link>
+
+          <div className="d-flex gap-2">
+            <Link href="/login" className="btn btn-outline-light">
+              Login
+            </Link>
+
+            <Link href="/register" className="btn btn-primary">
+              Register
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="container py-5 text-center">
+        <h1 className="display-4 fw-bold">
+          Welcome to Mini Blog
+        </h1>
+
+        <p className="text-secondary fs-5 mt-3">
+          Share your thoughts, ideas, and stories with the world.
+        </p>
+
+        <Link href="/blogs" className="btn btn-primary mt-3">
+          Explore Blogs
+        </Link>
+      </section>
+
+      {/* Blog Section */}
+      <section className="container pb-5">
+        <h2 className="fw-bold mb-4">Latest Blogs</h2>
+
+        <div className="row g-4">
+          {[1, 2, 3].map((item) => (
+            <div className="col-md-4" key={item}>
+              <div className="card shadow-sm h-100">
+                <div
+                  className="bg-secondary-subtle"
+                  style={{ height: "180px" }}
+                />
+
+                <div className="card-body">
+                  <span className="badge bg-primary mb-2">
+                    Technology
+                  </span>
+
+                  <h5 className="card-title">
+                    Getting Started with Next.js
+                  </h5>
+
+                  <p className="card-text text-secondary">
+                    Learn the fundamentals of Next.js and build
+                    modern full-stack applications.
+                  </p>
+
+                  <Link href="/blogs" className="btn btn-outline-primary">
+                    Read More
+                  </Link>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
-      </main>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-dark text-white text-center py-3">
+        <p className="mb-0">
+          © 2026 Mini Blog. All rights reserved.
+        </p>
+      </footer>
     </div>
   );
 }
