@@ -1,85 +1,133 @@
 import Link from "next/link";
+import Navbar from "./(userSide)/_components/navbar";
+import Footer from "./(userSide)/_components/footer";
+import BlogCard from "./(userSide)/_components/blogCard";
+
+const blogs = [
+  {
+    _id: "1",
+    title: "Getting Started with Next.js",
+    content: "Explore Next.js fundamentals and learn how to build modern full-stack applications.",
+    author: { name: "John Smith" },
+  },
+  {
+    _id: "2",
+    title: "Mastering JavaScript",
+    content: "Understand essential JavaScript concepts and improve your programming skills.",
+    author: { name: "Sarah Johnson" },
+  },
+  {
+    _id: "3",
+    title: "The Future of AI",
+    content: "Discover how artificial intelligence is transforming our everyday lives.",
+    author: { name: "Michael Brown" },
+  },
+];
 
 export default function Home() {
   return (
-    <div>
-      {/* Navbar */}
-      <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div className="container">
-          <Link className="navbar-brand fw-bold" href="/">
-            Mini Blog
-          </Link>
-
-          <div className="d-flex gap-2">
-            <Link href="/login" className="btn btn-outline-light">
-              Login
-            </Link>
-
-            <Link href="/register" className="btn btn-primary">
-              Register
-            </Link>
-          </div>
-        </div>
-      </nav>
+    <>
+      <Navbar />
 
       {/* Hero Section */}
-      <section className="container py-5 text-center">
-        <h1 className="display-4 fw-bold">
-          Welcome to Mini Blog
-        </h1>
+      <section className="bg-white py-5">
+        <div className="container py-lg-5">
+          <div className="row align-items-center g-5">
+            <div className="col-lg-6 text-center text-lg-start">
+              <span
+                className="badge rounded-pill px-3 py-2 mb-3"
+                style={{ backgroundColor: "#FFF4D2", color: "#8A6810" }}
+              >
+                YOUR IDEAS, YOUR STORIES
+              </span>
 
-        <p className="text-secondary fs-5 mt-3">
-          Share your thoughts, ideas, and stories with the world.
-        </p>
+              <h1 className="display-3 fw-bold mb-4">
+                Share Your Stories with the{" "}
+                <span style={{ color: "#D4AF37" }}>World.</span>
+              </h1>
 
-        <Link href="/blogs" className="btn btn-primary mt-3">
-          Explore Blogs
-        </Link>
-      </section>
+              <p className="lead text-secondary mb-4">
+                Explore ideas, share knowledge, and connect with
+                people through meaningful stories.
+              </p>
 
-      {/* Blog Section */}
-      <section className="container pb-5">
-        <h2 className="fw-bold mb-4">Latest Blogs</h2>
+              <Link
+                href="/blogs"
+                className="btn btn-lg px-4 fw-semibold"
+                style={{ backgroundColor: "#D4AF37", color: "#111" }}
+              >
+                Explore Blogs →
+              </Link>
 
-        <div className="row g-4">
-          {[1, 2, 3].map((item) => (
-            <div className="col-md-4" key={item}>
-              <div className="card shadow-sm h-100">
-                <div
-                  className="bg-secondary-subtle"
-                  style={{ height: "180px" }}
-                />
-
-                <div className="card-body">
-                  <span className="badge bg-primary mb-2">
-                    Technology
-                  </span>
-
-                  <h5 className="card-title">
-                    Getting Started with Next.js
-                  </h5>
-
-                  <p className="card-text text-secondary">
-                    Learn the fundamentals of Next.js and build
-                    modern full-stack applications.
-                  </p>
-
-                  <Link href="/blogs" className="btn btn-outline-primary">
-                    Read More
-                  </Link>
-                </div>
-              </div>
+              <Link
+                href="/register"
+                className="btn btn-outline-dark btn-lg px-4 ms-2"
+              >
+                Start Writing
+              </Link>
             </div>
-          ))}
+
+            <div className="col-lg-6">
+              <img
+                src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1000"
+                alt="Writing a blog"
+                className="img-fluid rounded-4 shadow w-100"
+                style={{ maxHeight: "430px", objectFit: "cover" }}
+              />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-dark text-white text-center py-3">
-        <p className="mb-0">
-          © 2026 Mini Blog. All rights reserved.
-        </p>
-      </footer>
-    </div>
+      {/* Latest Blogs */}
+      <section className="py-5" style={{ backgroundColor: "#F8F8F8" }}>
+        <div className="container">
+          <div className="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <h2 className="fw-bold">Latest Stories</h2>
+              <p className="text-secondary">
+                Discover interesting articles and fresh ideas.
+              </p>
+            </div>
+
+            <Link href="/blogs" className="btn btn-dark">
+              View All →
+            </Link>
+          </div>
+
+          <div className="row g-4">
+            {blogs.map((blog) => (
+              <BlogCard key={blog._id} blog={blog} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Call To Action */}
+      <section className="container py-5">
+        <div
+          className="rounded-4 p-4 p-md-5 text-center text-white"
+          style={{ backgroundColor: "#111111" }}
+        >
+          <h2 className="fw-bold mb-3">
+            Have Something Worth Sharing?
+          </h2>
+
+          <p className="text-white-50 mb-4">
+            Join our community and start sharing your ideas.
+          </p>
+
+          <Link
+            href="/register"
+            className="btn btn-lg px-4 fw-semibold"
+            style={{ backgroundColor: "#D4AF37", color: "#111" }}
+          >
+            Create Your Account →
+          </Link>
+        </div>
+      </section>
+
+      <Footer />
+    </>
   );
 }
