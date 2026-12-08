@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-
+import { io } from "socket.io-client";
 export default function NotificationsPage() {
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -10,7 +10,30 @@ export default function NotificationsPage() {
   const [error, setError] = useState("");
   const [processingId, setProcessingId] = useState(null);
 
-  // Fetch notifications
+  useEffect(() => {
+    const socket = io("http://localhost:4001", {
+      withCredentials: true,
+    });
+
+    socket.on("connect", () => {
+      console.log("Notification page conencted to server");
+    });
+
+    socket.on("new-notification", (notification) => {
+      console.log("New notification received:", notification);
+
+      setNotifications((prev) => [notification, ...prev]);
+
+      setUnreadCount((prev) => prev + 1);
+    });
+
+    socket.on("connect_error", (error) => {
+      console.error("Notifications socket error:", error.message);
+    });
+
+    return () => socket.disconnect();
+  }, []);
+
   const fetchNotifications = async () => {
     try {
       setLoading(true);

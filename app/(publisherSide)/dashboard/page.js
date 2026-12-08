@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { io } from "socket.io-client";
 
 export default function DashboardPage() {
   const [blogs, setBlogs] = useState([]);
@@ -10,6 +11,30 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    const socket = io("http://localhost:4001", {
+      withCredentials: true,
+    });
+
+    socket.on("connect", () => {
+      console.log("Dashboard connected to notification server");
+    });
+
+    socket.on("new-notification", (notification) => {
+      console.log("New notification received: ", notification);
+
+      setNotifications((prev) => {
+        [notification, ...prev].slice(0, 5);
+      });
+
+      setUnreadCount((prev) => prev + 1);
+    });
+
+    socket.on("connect_error", (error) => {
+      console.error("Dashboard socket error: ", error.message);
+    });
+    return () => socket.disconnect();
+  }, []);
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
