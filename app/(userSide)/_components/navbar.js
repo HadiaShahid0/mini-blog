@@ -1,6 +1,54 @@
 import Link from "next/link";
-
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 export default function Navbar() {
+  const router = useRouter();
+
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [checkingAuth, setCheckingAuth] = useState(true);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  useEffect(() => {
+    const checkUser = async () => {
+      try {
+        const response = await fetch("/api/profile", {
+          method: "GET",
+          credentials: "include",
+          cache: "no-store",
+        });
+        setLoggedIn(response.ok);
+      } catch (error) {
+        console.error("Authentication check failed:", error);
+        setLoggedIn(false)
+      } finally {
+        setCheckingAuth(false);
+      }
+    };
+    checkUser();
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      setLoggingOut(true);
+
+      const response = await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+
+      if (!response.ok) throw new Error("Failed to logout");
+
+      setLoggedIn(false);
+
+      router.push("/");
+      router.refresh();
+    } catch (error) {
+      console.error("Logout error:", error);
+      alert("Unable to logout, Please try again");
+    } finally {
+      setLoggingOut(false);
+    }
+  };
   return (
     <nav
       className="navbar navbar-expand-lg navbar-dark py-3"
@@ -43,7 +91,8 @@ export default function Navbar() {
                 About
               </Link>
             </li>
-             <li className="nav-item">
+
+            <li className="nav-item">
               <Link href="/contact" className="nav-link">
                 Contact Us
               </Link>
@@ -51,27 +100,45 @@ export default function Navbar() {
           </ul>
 
           <div className="d-flex flex-column flex-lg-row gap-2 mt-3 mt-lg-0">
-            <Link
-              href="/login"
-              className="btn px-4"
-              style={{
-                border: "1px solid #D4AF37",
-                color: "#D4AF37",
-              }}
-            >
-              Login
-            </Link>
+            {!checkingAuth &&
+              (loggedIn ? (
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  disabled={loggingOut}
+                  className="btn px-4 fw-semibold"
+                  style={{
+                    backgroundColor: "#D4AF37",
+                    color: "#111111",
+                  }}
+                >
+                  {loggingOut ? "Logging out..." : "Logout"}
+                </button>
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    className="btn px-4"
+                    style={{
+                      border: "1px solid #D4AF37",
+                      color: "#D4AF37",
+                    }}
+                  >
+                    Login
+                  </Link>
 
-            <Link
-              href="/register"
-              className="btn px-4 fw-semibold"
-              style={{
-                backgroundColor: "#D4AF37",
-                color: "#111111",
-              }}
-            >
-              Get Started
-            </Link>
+                  <Link
+                    href="/register"
+                    className="btn px-4 fw-semibold"
+                    style={{
+                      backgroundColor: "#D4AF37",
+                      color: "#111111",
+                    }}
+                  >
+                    Get Started
+                  </Link>
+                </>
+              ))}
           </div>
         </div>
       </div>

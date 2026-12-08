@@ -10,7 +10,6 @@ export async function GET(request, { params }) {
     const { user, error } = await requireAuth(request, ["publisher"]);
 
     if (error) return error;
-
     const { id } = await params;
 
     if (!mongoose.isValidObjectId(id))
@@ -19,6 +18,7 @@ export async function GET(request, { params }) {
     await connectDB();
 
     const blog = await Blog.findOne({ _id: id, author: user._id });
+    
     if (!blog)
       return NextResponse.json(
         { message: "Blog not found or access denied" },

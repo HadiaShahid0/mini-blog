@@ -1,35 +1,36 @@
+'use client'
 import Link from "next/link";
 import Navbar from "./(userSide)/_components/navbar";
 import Footer from "./(userSide)/_components/footer";
 import BlogCard from "./(userSide)/_components/blogCard";
-
-const blogs = [
-  {
-    _id: "1",
-    title: "Getting Started with Next.js",
-    content: "Explore Next.js fundamentals and learn how to build modern full-stack applications.",
-    author: { name: "John Smith" },
-  },
-  {
-    _id: "2",
-    title: "Mastering JavaScript",
-    content: "Understand essential JavaScript concepts and improve your programming skills.",
-    author: { name: "Sarah Johnson" },
-  },
-  {
-    _id: "3",
-    title: "The Future of AI",
-    content: "Discover how artificial intelligence is transforming our everyday lives.",
-    author: { name: "Michael Brown" },
-  },
-];
+import { useEffect, useState } from "react";
+import Loading from "./(userSide)/_components/loading";
 
 export default function Home() {
+  const [blogs, setBlogs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      try {
+        const response = await fetch("/api/blogs");
+        if (!response.ok) throw new Error("Failed to fetch blogs");
+
+        const data = await response.json();
+        setBlogs(data);
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchBlogs()
+  },[]);
+  
   return (
     <>
       <Navbar />
 
-      {/* Hero Section */}
       <section className="bg-white py-5">
         <div className="container py-lg-5">
           <div className="row align-items-center g-5">
@@ -47,8 +48,8 @@ export default function Home() {
               </h1>
 
               <p className="lead text-secondary mb-4">
-                Explore ideas, share knowledge, and connect with
-                people through meaningful stories.
+                Explore ideas, share knowledge, and connect with people through
+                meaningful stories.
               </p>
 
               <Link
@@ -109,9 +110,7 @@ export default function Home() {
           className="rounded-4 p-4 p-md-5 text-center text-white"
           style={{ backgroundColor: "#111111" }}
         >
-          <h2 className="fw-bold mb-3">
-            Have Something Worth Sharing?
-          </h2>
+          <h2 className="fw-bold mb-3">Have Something Worth Sharing?</h2>
 
           <p className="text-white-50 mb-4">
             Join our community and start sharing your ideas.
