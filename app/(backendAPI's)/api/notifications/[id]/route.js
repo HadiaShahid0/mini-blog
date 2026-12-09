@@ -26,7 +26,7 @@ export async function PATCH(request, { params }) {
       { new: true },
     )
       .populate("sender", "name")
-      .popuplate("blog", "title");
+      .populate("blog", "title");
 
     if (!notification)
       return NextResponse.json(
@@ -63,7 +63,7 @@ export async function DELETE(request, { params }) {
 
     await connectDB();
 
-    const deletedNotification = await Notification.findOneAndDELETE({
+    const deletedNotification = await Notification.findOneAndDelete({
       _id: id,
       recipient: user._id,
     });

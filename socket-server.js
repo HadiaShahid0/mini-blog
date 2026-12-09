@@ -14,12 +14,10 @@ const server = createServer(app);
 
 app.use(express.json());
 
-// Health check
 app.get("/", (req, res) => {
   res.send("Socket.IO server is running");
 });
 
-// Socket.IO configuration
 const io = new Server(server, {
   cors: {
     origin: "http://localhost:3000",
@@ -44,7 +42,7 @@ io.use((socket, next) => {
     }
 
     const user = jwt.verify(
-      decodeURIComponent(token),
+      token,
       process.env.JWT_SECRET
     );
 
