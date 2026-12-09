@@ -1,6 +1,7 @@
 import connectDB from "@/lib/db";
 import Blog from "@/models/blogModel";
 import Comment from "@/models/commentModel";
+import Notification from "@/models/notificationModel";
 import { requireAuth } from "@/lib/auth";
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";
@@ -74,6 +75,39 @@ export async function POST(request, { params }) {
     const savedComment = await Comment.findById(comment._id)
       .populate("user", "name")
       .lean();
+    try {
+      const notification = await Notification.create({
+        recipient: blog.author,
+        sender: user._id,
+        blog: id,
+        type: "comment",
+        message: `${user.name} commented on your blog "${blog.title}"`,
+      });
+
+      const notificationData = await Notification.findById(notification._id)
+        .populate("sender", "name")
+        .populate("blog", "title")
+        .lean();
+
+      // Send notification through Socket.IO
+      const socketResponse = await fetch("http://localhost:4001/notify", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-socket-secret": process.env.SOCKET_INTERNAL_SECRET,
+        },
+        body: JSON.stringify({
+          recipientId: blog.author.toString(),
+          notification: notificationData,
+        }),
+      });
+
+      if (!socketResponse.ok) {
+        console.error("Failed to send real-time notification");
+      }
+    } catch (notificationError) {
+      console.error("Notification error:", notificationError);
+    }
 
     return NextResponse.json(
       { message: "Comment added successfully", comment: savedComment },

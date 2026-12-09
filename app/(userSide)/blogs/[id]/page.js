@@ -59,21 +59,17 @@ function SingleBlogContent() {
         setLoading(true);
         setError("");
 
-        const [
-          blogResponse,
-          profileResponse,
-          commentsResponse,
-          likesResponse,
-        ] = await Promise.all([
-          fetch(`/api/blogs/${id}`),
-          fetch("/api/profile", {
-            credentials: "include",
-          }),
-          fetch(`/api/blogs/${id}/comments`),
-          fetch(`/api/blogs/${id}/like`, {
-            credentials: "include",
-          }),
-        ]);
+        const [blogResponse, profileResponse, commentsResponse, likesResponse] =
+          await Promise.all([
+            fetch(`/api/blogs/${id}`),
+            fetch("/api/profile", {
+              credentials: "include",
+            }),
+            fetch(`/api/blogs/${id}/comments`),
+            fetch(`/api/blogs/${id}/like`, {
+              credentials: "include",
+            }),
+          ]);
 
         const blogData = await readResponse(blogResponse);
 
@@ -110,7 +106,7 @@ function SingleBlogContent() {
         } else {
           // Fallback until the GET like API is implemented.
           setLikesCount(
-            Number(fetchedBlog.likesCount || fetchedBlog.likes?.length) || 0
+            Number(fetchedBlog.likesCount || fetchedBlog.likes?.length) || 0,
           );
           setIsLiked(false);
         }
@@ -146,15 +142,13 @@ function SingleBlogContent() {
       }
 
       // Prefer the count returned by the backend.
-      setIsLiked(
-        typeof data.isLiked === "boolean" ? data.isLiked : !isLiked
-      );
+      setIsLiked(typeof data.isLiked === "boolean" ? data.isLiked : !isLiked);
 
       if (typeof data.likesCount === "number") {
         setLikesCount(data.likesCount);
       } else {
         setLikesCount((previous) =>
-          isLiked ? Math.max(0, previous - 1) : previous + 1
+          isLiked ? Math.max(0, previous - 1) : previous + 1,
         );
       }
     } catch (err) {
@@ -240,7 +234,7 @@ function SingleBlogContent() {
       }
 
       setComments((previous) =>
-        previous.filter((comment) => comment._id !== commentId)
+        previous.filter((comment) => comment._id !== commentId),
       );
 
       setSuccess("Comment deleted successfully.");
@@ -339,7 +333,7 @@ function SingleBlogContent() {
                               year: "numeric",
                               month: "long",
                               day: "numeric",
-                            }
+                            },
                           )}
                         </span>
                       </>
@@ -391,9 +385,7 @@ function SingleBlogContent() {
                         border: "1px solid #F1E4BC",
                       }}
                     >
-                      <small className="text-secondary">
-                        ABOUT THE AUTHOR
-                      </small>
+                      <small className="text-secondary">ABOUT THE AUTHOR</small>
 
                       <h5 className="fw-bold mt-2 mb-0">
                         {blog.author?.name || "Unknown Author"}
@@ -434,8 +426,7 @@ function SingleBlogContent() {
                         )}
 
                         <span className="fw-semibold text-dark">
-                          ♥ {likesCount}{" "}
-                          {likesCount === 1 ? "Like" : "Likes"}
+                          ♥ {likesCount} {likesCount === 1 ? "Like" : "Likes"}
                         </span>
                       </div>
                     </div>
@@ -554,10 +545,7 @@ function SingleBlogContent() {
                           {!user && (
                             <p className="text-secondary mb-0">
                               Please{" "}
-                              <Link
-                                href="/login"
-                                className="fw-bold text-dark"
-                              >
+                              <Link href="/login" className="fw-bold text-dark">
                                 log in
                               </Link>{" "}
                               as a reader to like and comment.
@@ -578,7 +566,7 @@ function SingleBlogContent() {
                         <div className="d-flex flex-column gap-3">
                           {comments.map((comment) => {
                             const commentUserId = String(
-                              comment.user?._id || comment.user?.id || ""
+                              comment.user?._id || comment.user?.id || "",
                             );
 
                             const isOwnComment =
@@ -608,9 +596,7 @@ function SingleBlogContent() {
                                           color: "#725B14",
                                         }}
                                       >
-                                        {(
-                                          comment.user?.name || "U"
-                                        )
+                                        {(comment.user?.name || "U")
                                           .charAt(0)
                                           .toUpperCase()}
                                       </div>
@@ -623,7 +609,7 @@ function SingleBlogContent() {
                                         <small className="text-secondary">
                                           {comment.createdAt
                                             ? new Date(
-                                                comment.createdAt
+                                                comment.createdAt,
                                               ).toLocaleString()
                                             : ""}
                                         </small>
